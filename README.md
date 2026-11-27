@@ -10,10 +10,10 @@ Fraud detection is a real-world, high-stakes problem where the cost of a false n
 
 | Model | Precision | Recall | F1 | ROC-AUC | PR-AUC |
 |---|---|---|---|---|---|
-| Logistic Regression (baseline) | — | — | — | — | — |
-| Logistic Regression + SMOTE | — | — | — | — | — |
-| Random Forest + class weights | — | — | — | — | — |
-| XGBoost + scale_pos_weight | — | — | — | — | — |
+| Logistic Regression (baseline) | 0.8182 | 0.6429| 0.7200 | 0.9582 | 0.7402 |
+| Logistic Regression + SMOTE | 0.0591 | 0.9184 | 0.1110 | 0.9712 | 0.7235 |
+| Random Forest + class weights | 0.9610 | 0.7551 | 0.8457 | 0.9572 | 0.8589 |
+| XGBoost + scale_pos_weight | 0.8913 | 0.8367 | 0.8632 | 0.9665 | 0.8851 |
 
 *Fill in after running `notebooks/fraud_detection_analysis.ipynb` on the Kaggle dataset.*
 
@@ -51,7 +51,7 @@ Features `V1` through `V28` are the result of a PCA transformation for confident
 ### 1. Clone the repo
 
 ```bash
-git clone https://github.com/<your-username>/credit-card-fraud-detection.git
+git clone https://github.com/<vanshikakatwa>/credit-card-fraud-detection.git
 cd credit-card-fraud-detection
 ```
 
@@ -87,7 +87,7 @@ jupyter lab notebooks/fraud_detection_analysis.ipynb
 
 ## Key takeaways
 
-*(Add your 3–4 sentence summary after running the analysis. Example: "XGBoost with `scale_pos_weight` achieved PR-AUC of 0.87 and recall of 0.85 at a precision of 0.90. The top features driving fraud predictions were V14, V12, and V17. Threshold tuning let us trade 5% recall for 10% precision, which matters operationally.")*
+XGBoost with scale_pos_weight performed best, with a PR-AUC of 0.885 and an F1 of 0.863. On the test set it caught 82 of 98 fraudulent transactions while wrongly flagging only 10 legitimate ones. Logistic Regression with SMOTE reached the highest recall (0.918) but very low precision (0.059), flagging roughly 1,500 transactions to catch 90 frauds, which would block far too many genuine customers in practice. All models scored above 0.95 on ROC-AUC, which shows why PR-AUC is the more useful metric on heavily imbalanced data.
 
 ## Tech stack
 
@@ -99,4 +99,4 @@ MIT — see [LICENSE](LICENSE).
 
 ## Author
 
-Vanshika — [GitHub](https://github.com/<your-username>) · [Email](mailto:vanshikakatwa@gmail.com)
+Vanshika — [GitHub](https://github.com/<vanshikakatwa>) · [Email](mailto:vanshikakatwa@gmail.com)
